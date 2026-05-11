@@ -1,0 +1,29 @@
+For inserting one documemnt:
+-------------------------------------->
+db.collection_name.insertOne({document})
+
+for exmaple:
+db.product_catalog.insertOne({
+prodid:1,
+prodname:"iphone",
+price:80000,
+color:["black","white"]
+})
+
+For inserting many documemnts:
+-------------------------------------->
+db.collection_name.insertMany([{document1},{document2}])
+
+for exmaple:
+db.product_catalog.insertOne([{
+prodid:1,
+prodname:"iphone14",
+price:80000,
+color:["black","white"]
+},
+{
+prodid:2,
+prodname:"iphone16",
+price:80000,
+color:["black","white"]
+}])

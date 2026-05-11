@@ -1,0 +1,39 @@
+To retrieve only one document: db.collection_name.findOne() --> without parameter
+                               db.collection_name.findOne({prodname:"iphone 7"}) --> with parameter
+
+To retrieve all data from a colection: db.collection_name.find() --->  without parameter
+                                       db.collection_name.find({query},{projection}) --> with parameter
+                          for example: db.collection_name.find({prodname:"iphone7"},{_id:0,prodname:1,price:1})
+Inside projection 0 means 'omit the field' and 1 means 'include the field'.
+
+To make it more readable: db.collection_name.find.pretty()
+
+-------------------------------------------
+|  Using $and logical operator in find()  |
+-------------------------------------------
+
+db.collection_name.find({
+  $and:[{attribute1: "value1"},
+        {attribute2: "value2"}
+        ]
+                       },
+                       {_id:0,prodname:1,
+                        price:1
+                       }
+                       )
+
+-------------------------------------------
+|  Using $or logical operator in find()   |
+-------------------------------------------
+
+db.collection_name.find({
+  $or:[{attribute1 : "value1"},{attribute2: "value2"}]
+},
+                        {_id:0,prodname:1,price:1}
+                       )
+
+-------------------------------------------
+|  Using $not logical operator in find()  |
+-------------------------------------------
+
+db.collection_name.find({"attribute":{"$not":{expression}}})
